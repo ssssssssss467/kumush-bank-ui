@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Тёмная тема включается классом .dark на теге <html> (см. ThemeToggle.tsx) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Свои цвета и шрифты. После этого в классах можно писать bg-ink, text-saffron, font-display */
+@theme {
+  --font-sans: "Onest", system-ui, sans-serif;
+  --font-display: "Unbounded", "Onest", sans-serif;
+
+  --color-ink: #13203b;        /* тёмно-синий: основной текст, шапка героя */
+  --color-ink-soft: #24345a;   /* светлее для градиентов */
+  --color-saffron: #f3a712;    /* шафрановый акцент: главные кнопки */
+  --color-saffron-dark: #d98e00;
+  --color-paper: #f5f6fa;      /* фон страницы */
+  --color-line: #dde1ea;       /* рамки */
+  --color-mist: #67708a;       /* второстепенный текст */
+
+  --color-night: #0b1324;      /* фон в тёмной теме */
+  --color-night-2: #15213c;    /* карточки в тёмной теме */
+  --color-night-line: #2a3a60; /* рамки в тёмной теме */
+}
+
+/* Видимый фокус с клавиатуры для любых интерактивных элементов */
+:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
