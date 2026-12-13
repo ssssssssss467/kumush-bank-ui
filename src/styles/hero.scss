@@ -1,0 +1,130 @@
+// Стили карт в главном баннере (бонус SCSS).
+// Здесь есть переменные ($), миксины (@mixin / @include) и вложенность (&).
+// Остальная вёрстка сайта — на Tailwind.
+
+// ---------- Переменные ----------
+$ink: #13203b;
+$saffron: #f3a712;
+$saffron-light: #ffd36b;
+$silver-light: #f4f6f9;
+$silver-mid: #c9ced8;
+$silver-dark: #8f99ad;
+$radius: 22px;
+$card-width: min(340px, 74vw);
+
+// ---------- Миксины ----------
+
+// Размер банковской карты: стандартное соотношение сторон 85,6 × 54 мм
+@mixin card-shape($width) {
+  width: $width;
+  aspect-ratio: 1.586;
+  border-radius: $radius;
+}
+
+// Расположить элементы по краям в одну строку
+@mixin row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ---------- Блок hero ----------
+.hero {
+  &__stage {
+    position: relative;
+    height: 340px;
+  }
+
+  // Общие стили для обеих карт
+  &__card {
+    @include card-shape($card-width);
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.5s ease;
+
+    // Задняя карта — шафрановая
+    &--back {
+      background: linear-gradient(135deg, $saffron-light, $saffron 60%);
+      color: $ink;
+      transform: translate(-36%, -64%) rotate(9deg);
+    }
+
+    // Передняя карта — серебряная
+    &--front {
+      background: linear-gradient(125deg, $silver-light 0%, $silver-mid 45%, $silver-light 70%, $silver-dark 100%);
+      color: $ink;
+      transform: translate(-58%, -42%) rotate(-7deg);
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  // При наведении на сцену карты немного «раскрываются»
+  &__stage:hover &__card--front {
+    transform: translate(-62%, -40%) rotate(-10deg);
+  }
+
+  &__stage:hover &__card--back {
+    transform: translate(-32%, -68%) rotate(12deg);
+  }
+
+  &__top {
+    @include row-between;
+  }
+
+  &__bottom {
+    @include row-between;
+    align-items: flex-end;
+  }
+
+  &__chip {
+    width: 42px;
+    height: 32px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #e9c46a, #b8892b);
+    position: relative;
+
+    // Линии на чипе
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 8px 6px;
+      border: 1.5px solid rgba($ink, 0.35);
+      border-radius: 4px;
+    }
+  }
+
+  &__number {
+    font-size: clamp(0.85rem, 3.4vw, 1.15rem);
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__holder {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+
+  // Уведомление о переводе поверх карт
+  &__toast {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 2;
+    white-space: nowrap;
+  }
+}
+
+// Если пользователь отключил анимации в системе — не двигаем карты
+@media (prefers-reduced-motion: reduce) {
+  .hero__card {
+    transition: none;
+  }
+}
